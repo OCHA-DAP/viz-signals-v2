@@ -18,3 +18,19 @@ Map tiles are served via a `data.humdata.org` proxy in production. For local dev
 ```
 VITE_MAPBOX_TOKEN=pk.your_token_here
 ```
+
+## Adding a new indicator
+
+The indicator filters in the side panel are built from [`metadata/signals_indicators.csv`](https://github.com/OCHA-DAP/hdx-signals-alerts/blob/main/metadata/signals_indicators.csv) in the hdx-signals-alerts repo. Each row creates a checkbox, and its `indicator_subject` is used as the label in the filter list and in signal popups.
+
+To add an indicator, open a PR on hdx-signals-alerts that adds a row to that file:
+
+```
+indicator_id,indicator_subject
+seas5_anomaly,Seasonal rainfall forecast
+```
+
+- `indicator_id` must exactly match the `indicator_id` used for the signals in `metadata/signals.csv`.
+- The file is comma-separated (`signals.csv` uses semicolons).
+
+No code change or redeploy is needed in this repo. The CSV is fetched from `main` at runtime, so the new filter appears once the PR is merged (allow a few minutes for GitHub's raw file cache). Signals whose `indicator_id` has no row in this file can't be matched by any indicator filter.
