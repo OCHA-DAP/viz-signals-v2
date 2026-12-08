@@ -22,6 +22,11 @@ export async function loadAllSignals() {
     loadCSV(indicatorsURL)
   ]);
 
+  //seas5_anomaly is missing from the upstream indicators metadata
+  if (!indicatorTitles.some(row => row['indicator_id'] === 'seas5_anomaly')) {
+    indicatorTitles.push({ indicator_id: 'seas5_anomaly', indicator_subject: 'Seasonal rainfall forecast' });
+  }
+
   const signals = rawSignals.filter(d => d.iso3 !== '');
 
   //sort newest first
